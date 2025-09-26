@@ -1,53 +1,50 @@
 <template>
-  <button type="button" :class="classes" @click="onClick" :style="style">{{ label }}</button>
+  <button type="button" :class="classes" class="cursor-pointer max-w-[240px]" @click="onClick" :style="style">
+    {{ text }}
+    <span v-show="hasNumber" class="storybook-button-number">2</span>
+  </button>
 </template>
 
-<script>
-import { computed, reactive } from 'vue';
+<script setup>
+import { computed } from 'vue';
 
 import './button.css';
 
-export default {
-  name: 'my-button',
-
-  props: {
-    label: {
-      type: String,
-      required: true,
-    },
-    primary: {
-      type: Boolean,
-      default: false,
-    },
-    size: {
-      type: String,
-      validator: function (value) {
-        return ['small', 'medium', 'large'].indexOf(value) !== -1;
-      },
-    },
-    backgroundColor: {
-      type: String,
+const props = defineProps({
+  text: {
+    type: String,
+    required: false,
+  },
+  hasNumber: {
+    type: Boolean,
+    default: false,
+  },
+  primary: {
+    type: String,
+    default: 'default',
+    validator: (value) => {
+      return ['default', 'secondary', 'outline'].includes(value);
     },
   },
-
-  emits: ['click'],
-
-  setup(props, { emit }) {
-    props = reactive(props);
-    return {
-      classes: computed(() => ({
-        'storybook-button': true,
-        'storybook-button--primary': props.primary,
-        'storybook-button--secondary': !props.primary,
-        [`storybook-button--${props.size || 'medium'}`]: true,
-      })),
-      style: computed(() => ({
-        backgroundColor: props.backgroundColor,
-      })),
-      onClick() {
-        emit('click');
-      },
-    };
+  size: {
+    type: String,
+    default: 'large',
+    validator: (value) => {
+      return ['small', 'large'].includes(value);
+    },
   },
+});
+
+const emit = defineEmits(['click']);
+
+const classes = computed(() => ({
+  'storybook-button': true,
+  [`storybook-button--${props.primary}`]: true,
+  [`storybook-button--${props.size}`]: true,
+}));
+
+const onClick = () => {
+  emit('click');
 };
+
 </script>

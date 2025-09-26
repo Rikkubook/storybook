@@ -1,0 +1,78 @@
+.storybook-button {
+  display: flex;
+
+  max-width: 240px;
+
+  cursor: pointer;
+  border: 0;
+  border-radius: 4px;
+  font-weight: 700;
+  line-height: 1.5;
+  font-family: 'Nunito Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+.storybook-button--default {
+  color: white;
+  background: var(--ref-color-blue-50);
+}
+.storybook-button--secondary {
+  color: white;
+  background: var(--ref-color-blue-70);
+}
+
+.storybook-button--outline {
+  color: var(--ref-color-blue-50);
+  background: var(--ref-color-light-100);
+  border: 1px solid var(--ref-color-blue-50);
+}
+.storybook-button--small {
+  padding: 4px 12px;
+  font-size: 12px;
+  width: 80px;
+  height: 26px;
+}
+.storybook-button--large {
+  padding: 10px 16px;
+  font-size: 14px;
+  width: 120px;
+  height: 40px;
+}
+
+
+.storybook-button--large {
+  padding: 10px 16px;
+  font-size: 14px;
+  width: 120px;
+  height: 40px;
+}
+
+
+
+.storybook-button-number{
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  margin-left: 4px;
+  flex-shrink: 0;
+}
+
+.storybook-button--default .storybook-button-number{
+  background: var(--ref-color-light-100);
+  color: var(--ref-color-blue-50);
+}
+
+.storybook-button--secondary .storybook-button-number{
+  background: var(--ref-color-light-100);
+  color: var(--ref-color-blue-70);
+}
+
+.storybook-button--outline .storybook-button-number{
+  color: var(--ref-color-light-100);
+  background: var(--ref-color-blue-50);
+}

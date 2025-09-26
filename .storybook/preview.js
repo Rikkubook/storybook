@@ -1,4 +1,6 @@
+import '../src/style/global.css';
 /** @type { import('@storybook/vue3-vite').Preview } */
+
 const preview = {
   parameters: {
     controls: {
